@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import { enlaceWhatsApp, negocio } from '../data/negocio';
+---
+
+<a
+  class="wa-float"
+  href={enlaceWhatsApp(negocio.mensajeGeneral)}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir a Mitzy por WhatsApp"
+  data-wa-float
+  data-track="click_whatsapp"
+  data-where="flotante"
+>
+  <Icon name="whatsapp" />
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 40;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ocean);
+    color: var(--white);
+    box-shadow: 0 14px 30px -12px rgba(0, 40, 90, 0.6);
+    transition:
+      background-color 0.35s var(--ease-out),
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+  .wa-float:hover {
+    background: var(--ocean-deep);
+    color: var(--white);
+  }
+  .wa-float :global(svg) {
+    width: 30px;
+    height: 30px;
+  }
+  .wa-float.is-hidden {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+    pointer-events: none;
+  }
+  .wa-float:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-float:not(.is-hidden) {
+      animation: breathe 5s ease-in-out infinite;
+    }
+    .wa-float:hover {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
+</style>
+
+<script>
+  // Aparece cuando el botón principal del hero sale de la pantalla: la acción siempre queda a un toque.
+  const fab = document.querySelector<HTMLElement>('[data-wa-float]')!;
+  const heroCta = document.querySelector('[data-cta]');
+  if (heroCta) {
+    fab.classList.add('is-hidden');
+    fab.setAttribute('tabindex', '-1');
+    new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      fab.classList.toggle('is-hidden', visible);
+      if (visible) fab.setAttribute('aria-hidden', 'true');
+      else fab.removeAttribute('aria-hidden');
+      if (visible) fab.setAttribute('tabindex', '-1');
+      else fab.removeAttribute('tabindex');
+    }).observe(heroCta);
+  }
+</script>

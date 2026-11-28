@@ -1,0 +1,523 @@
+---
+import { Picture, Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import fotoMitzy from '../assets/fotos/mitzy-escritorio-vertical.jpg';
+import { getImage } from 'astro:assets';
+import arbol from '../assets/brand/arbol-blanco.png';
+import { emociones, servicios, enlaceWhatsApp, mensajeServicio, negocio, precioDesde } from '../data/negocio';
+
+const datos = emociones.map((e) => {
+  const s = servicios.find((x) => x.id === e.servicio)!;
+  return {
+    id: e.id,
+    frase: e.frase,
+    servicio: s.nombre,
+    precio: s.precio,
+    href: enlaceWhatsApp(mensajeServicio(s.nombre)),
+  };
+});
+const hrefGeneral = enlaceWhatsApp(negocio.mensajeGeneral);
+// La marca de agua es decorativa: va como fondo CSS para no competir por el LCP.
+const arbolBg = await getImage({ src: arbol, format: 'webp', width: 600 });
+---
+
+<section class="hero on-blue" id="inicio" data-hero aria-labelledby="hero-title">
+  <div class="field" aria-hidden="true">
+    <span class="glow"></span>
+    <span class="tree-watermark" style={`background-image: url(${arbolBg.src})`}></span>
+  </div>
+
+  <div class="wrap grid">
+    <h1 id="hero-title" class="title" data-hero-title>
+      Un espacio seguro para <em>sanar,</em> comprender tus emociones y transitar tus duelos.
+    </h1>
+
+    <p class="sub" data-hero-fade>
+      Acompañamiento tanatológico, asesoría emocional y constelaciones familiares. Sesiones presenciales en Zapopan
+      o en línea desde cualquier lugar.
+    </p>
+
+    <fieldset class="crown" data-crown>
+      <legend class="crown-legend"><Icon name="leaf" class="legend-leaf" />¿Qué te trae hoy?</legend>
+      <div class="leaves">
+        {
+          emociones.map((e) => (
+            <button
+              type="button"
+              class:list={['leaf', { 'desk-only': e.soloEscritorio }]}
+              aria-pressed="false"
+              data-emocion={e.id}
+            >
+              <Icon name="leaf" class="leaf-icon" />
+              {e.texto}
+            </button>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="response" aria-live="polite" data-response>
+      <p class="response-text" data-response-text>
+        Elige lo que más se parezca a lo que vives. No hay respuesta incorrecta.
+      </p>
+    </div>
+
+    <div class="actions" data-hero-fade>
+      <a
+        class="btn btn-ivory cta"
+        href={hrefGeneral}
+        target="_blank"
+        rel="noopener"
+        data-cta
+        data-track="click_whatsapp"
+        data-where="hero"
+      >
+        <Icon name="whatsapp" />
+        <span data-cta-label>Agenda por WhatsApp</span>
+      </a>
+      <a class="secondary" href="#servicios">Ver servicios y precios</a>
+    </div>
+
+    <p class="trust" data-hero-fade>
+      Desde ${precioDesde} por sesión de 60 minutos, presencial o en línea. Atención solo con cita.
+    </p>
+
+    <figure class="portrait" data-hero-photo>
+      <div class="arch portrait-arch">
+        <Picture
+          src={fotoMitzy}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 981px) 196px, min(76vw, 300px)"
+          alt="Mitzy Yaret sonríe sentada en el escritorio de su consultorio en Zapopan, con saco blanco."
+          loading="eager"
+        />
+      </div>
+      <svg class="roots" viewBox="0 0 320 120" aria-hidden="true" data-hero-roots>
+        <path d="M160 0 C160 30 150 48 120 66 C96 80 70 84 40 104" />
+        <path d="M160 0 C162 34 176 52 204 70 C226 84 256 90 286 108" />
+        <path d="M160 0 C158 40 154 70 150 118" />
+        <path d="M132 58 C120 76 112 92 108 114" />
+        <path d="M190 60 C200 78 206 94 210 116" />
+      </svg>
+    </figure>
+  </div>
+
+  <svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64 C 240 20 420 100 720 70 C 1010 40 1200 100 1440 56 L1440 120 L0 120 Z" />
+  </svg>
+
+  <script type="application/json" data-emociones set:html={JSON.stringify({ datos, hrefGeneral })} />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    color: var(--white);
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 4vw, 3rem));
+    padding-bottom: clamp(5rem, 9vw, 7rem);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* El degradado del logo, girado para que el texto quede siempre sobre los tonos profundos. */
+    background: linear-gradient(165deg, var(--lagoon) -18%, var(--ocean) 30%, var(--ocean-deep) 78%);
+  }
+  .glow {
+    position: absolute;
+    width: 56vmax;
+    aspect-ratio: 1;
+    right: -6vmax;
+    bottom: -18vmax;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(5, 194, 213, 0.55), rgba(5, 194, 213, 0) 100%);
+  }
+  .tree-watermark {
+    position: absolute;
+    width: min(620px, 90vw);
+    aspect-ratio: 300 / 330;
+    right: 2%;
+    top: 4%;
+    opacity: 0.09;
+    background: center / contain no-repeat;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'sub'
+      'crown'
+      'resp'
+      'actions'
+      'trust'
+      'photo';
+    row-gap: var(--space-m);
+  }
+  .title {
+    grid-area: title;
+    font-size: var(--step-h1);
+    line-height: 1.02;
+    font-weight: 500;
+    max-width: 16ch;
+  }
+  .title :global(.hero-line),
+  .title :global(.hero-line-mask) {
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+  }
+  .title em {
+    font-weight: 500;
+  }
+  .sub {
+    grid-area: sub;
+    font-size: var(--step-0);
+    max-width: 46ch;
+    color: var(--white);
+  }
+
+  .crown {
+    grid-area: crown;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .crown :global(.legend-leaf) {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: -0.15em;
+    color: var(--blush);
+  }
+  .crown-legend {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-style: italic;
+    padding: 0;
+    margin-bottom: var(--space-xs);
+  }
+  .leaves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .leaf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border: 1px solid transparent;
+    /* Forma de hoja: dos esquinas abiertas, dos cerradas. */
+    border-radius: 22px 6px 22px 6px;
+    background: var(--ivory);
+    color: var(--ink);
+    font: 600 1rem/1.2 var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.45s var(--ease-out),
+      color 0.45s var(--ease-out);
+  }
+  /* Tras la entrada, GSAP suelta las hojas y las transiciones CSS toman el relevo. */
+  .leaves:global(.is-ready) .leaf {
+    transition:
+      background-color 0.45s var(--ease-out),
+      color 0.45s var(--ease-out),
+      opacity 0.45s var(--ease-out),
+      transform 0.45s var(--ease-out);
+  }
+  .leaf :global(.leaf-icon) {
+    flex: none;
+    width: 0;
+    height: 18px;
+    opacity: 0;
+    color: var(--blush);
+    transition:
+      width 0.45s var(--ease-out),
+      opacity 0.45s var(--ease-out);
+  }
+  .leaf:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+  .leaves.has-choice .leaf:not([aria-pressed='true']) {
+    opacity: 0.8;
+  }
+  .leaves.has-choice .leaf:not([aria-pressed='true']):hover {
+    opacity: 1;
+  }
+  .leaf[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .leaf[aria-pressed='true'] :global(.leaf-icon) {
+    width: 18px;
+    opacity: 1;
+  }
+
+  .response {
+    grid-area: resp;
+    min-height: 3.2em;
+  }
+  .response-text {
+    max-width: 44ch;
+    font-size: var(--step-0);
+  }
+  .response-text strong {
+    font-weight: 700;
+  }
+
+  .actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+  .cta {
+    box-shadow: 0 18px 36px -20px rgba(0, 20, 50, 0.7);
+  }
+  .secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+  }
+  .secondary:hover {
+    color: var(--white);
+    text-decoration-color: var(--white);
+  }
+  .trust {
+    grid-area: trust;
+    font-size: var(--step--1);
+    max-width: 44ch;
+  }
+
+  .portrait {
+    grid-area: photo;
+    margin: var(--space-l) auto 0;
+    width: min(76vw, 300px);
+    position: relative;
+  }
+  .portrait-arch {
+    aspect-ratio: 3 / 4;
+    border: 6px solid rgba(244, 241, 234, 0.9);
+    box-shadow: 0 30px 60px -30px rgba(0, 20, 50, 0.65);
+  }
+  .portrait-arch :global(img) {
+    transform: scale(1.55);
+    transform-origin: 56% 96%;
+  }
+  .roots {
+    width: 100%;
+    height: auto;
+    margin-top: -2px;
+    overflow: visible;
+  }
+  .roots path {
+    fill: none;
+    stroke: var(--sky-soft);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(48px, 7vw, 110px);
+    z-index: -1;
+  }
+  .ground path {
+    fill: var(--ivory);
+  }
+  /* Las raíces del retrato viven en el marfil: sobre el azul serían invisibles. */
+  .portrait {
+    z-index: 1;
+  }
+
+  @media (max-width: 980px) {
+    .title {
+      font-size: clamp(2.25rem, 1.6rem + 3vw, 3rem);
+    }
+    .sub {
+      font-size: 1rem;
+    }
+    .grid {
+      row-gap: 1.25rem;
+    }
+    .crown :global(.legend-leaf) {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: -0.15em;
+    color: var(--blush);
+  }
+  .crown-legend {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    /* Se reserva el alto de una frase para que el botón no salte al elegir. */
+    .response {
+      min-height: 4.6em;
+    }
+    .response-text {
+      font-size: 0.9375rem;
+    }
+    .desk-only {
+      display: none;
+    }
+    .leaves {
+      gap: 0.45rem;
+    }
+    .leaf {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .tree-watermark {
+      width: 110vw;
+      right: -38vw;
+      top: 34%;
+    }
+    .actions .cta {
+      width: 100%;
+    }
+    .actions {
+      justify-content: center;
+    }
+    .roots {
+      display: none;
+    }
+  }
+
+  @media (min-width: 981px) {
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-bottom: clamp(6rem, 10vw, 9rem);
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-areas:
+        'title crown'
+        'sub   crown'
+        'resp  photo'
+        'actions photo'
+        'trust photo';
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      row-gap: var(--space-m);
+      align-items: start;
+    }
+    .title {
+      max-width: 21ch;
+      font-size: clamp(3rem, 1.2rem + 3.3vw, 4.6rem);
+    }
+    .crown {
+      align-self: center;
+      text-align: center;
+    }
+    .tree-watermark {
+      width: 560px;
+      right: 4%;
+      top: 6%;
+    }
+    .leaves {
+      justify-content: center;
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+    .portrait {
+      margin: var(--space-l) auto 0;
+      width: 196px;
+      align-self: start;
+    }
+    /* El tronco: une la copa de emociones con la ventana del consultorio. */
+    .portrait::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 1px;
+      height: calc(var(--space-l) + 4px);
+      background: linear-gradient(to top, rgba(169, 203, 236, 0.9), rgba(169, 203, 236, 0));
+    }
+    .response {
+      margin-top: var(--space-xs);
+    }
+  }
+</style>
+
+<script>
+  type Dato = { id: string; frase: string; servicio: string; precio: number; href: string };
+  const root = document.querySelector<HTMLElement>('[data-hero]')!;
+  const { datos, hrefGeneral } = JSON.parse(root.querySelector('[data-emociones]')!.textContent || '{}') as {
+    datos: Dato[];
+    hrefGeneral: string;
+  };
+  const leavesWrap = root.querySelector<HTMLElement>('.leaves')!;
+  const leaves = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-emocion]'));
+  const text = root.querySelector<HTMLElement>('[data-response-text]')!;
+  const cta = root.querySelector<HTMLAnchorElement>('[data-cta]')!;
+  const label = root.querySelector<HTMLElement>('[data-cta-label]')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const swap = (el: HTMLElement, html: string) => {
+    if (reduce || !el.animate) {
+      el.innerHTML = html;
+      return;
+    }
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' }).onfinish = () => {
+      el.innerHTML = html;
+      el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], {
+        duration: 520,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      });
+    };
+  };
+
+  leaves.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      leaves.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      if (pressed) {
+        leavesWrap.classList.remove('has-choice');
+      root.querySelector('[data-response]')!.classList.remove('has-text');
+        swap(text, 'Elige lo que más se parezca a lo que vives. No hay respuesta incorrecta.');
+        swap(label, 'Agenda por WhatsApp');
+        cta.href = hrefGeneral;
+        cta.dataset.servicio = '';
+        return;
+      }
+      btn.setAttribute('aria-pressed', 'true');
+      leavesWrap.classList.add('has-choice');
+      root.querySelector('[data-response]')!.classList.add('has-text');
+      const d = datos.find((x) => x.id === btn.dataset.emocion)!;
+      swap(
+        text,
+        `${d.frase} <span class="suggest">Te sugiero <strong>${d.servicio.toLowerCase()}</strong>, $${d.precio} por sesión.</span>`,
+      );
+      swap(label, `Agenda ${d.servicio.toLowerCase()}`);
+      cta.href = d.href;
+      cta.dataset.servicio = d.servicio;
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') gtag('event', 'quiz_select', { emocion: d.id, servicio: d.servicio });
+    });
+  });
+</script>

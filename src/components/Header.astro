@@ -1,0 +1,302 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logoBlanco from '../assets/brand/logo-mitzy-yaret-blanco-transparente.png';
+import logoAzul from '../assets/brand/logo-mitzy-yaret-azul-transparente.png';
+import { enlaceWhatsApp, negocio } from '../data/negocio';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const esInicio = Astro.url.pathname.replace(/\/$/, '') === base;
+const links = [
+  { id: 'servicios', texto: 'Servicios' },
+  { id: 'como-funciona', texto: 'Cómo funciona' },
+  { id: 'sobre-mi', texto: 'Sobre mí' },
+  { id: 'preguntas', texto: 'Preguntas' },
+  { id: 'contacto', texto: 'Contacto' },
+].map((l) => ({ ...l, href: esInicio ? `#${l.id}` : `${base}/#${l.id}` }));
+---
+
+<header class="site-header" data-header>
+  <div class="bar wrap">
+    <a class="brand" href={`${base}/`}>
+      <span class="brand-mark">
+        <Image src={logoBlanco} alt="" width={44} height={44} densities={[1, 2]} class="mark mark-light" loading="eager" />
+        <Image src={logoAzul} alt="" width={44} height={44} densities={[1, 2]} class="mark mark-dark" loading="eager" />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Mitzy Yaret</span>
+        <span class="brand-sub">{negocio.antes}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+      </ul>
+    </nav>
+
+    <a
+      class="btn btn-ivory header-cta"
+      href={enlaceWhatsApp(negocio.mensajeGeneral)}
+      target="_blank"
+      rel="noopener"
+      data-track="click_whatsapp"
+      data-where="header"
+    >
+      Agenda tu sesión
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-toggle>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+      <span class="visually-hidden">Menú</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="menu-movil" hidden data-menu data-lenis-prevent>
+    <ul>
+      {links.map((l) => <li><a href={l.href} data-menu-link>{l.texto}</a></li>)}
+    </ul>
+    <a
+      class="btn btn-primary"
+      href={enlaceWhatsApp(negocio.mensajeGeneral)}
+      target="_blank"
+      rel="noopener"
+      data-track="click_whatsapp"
+      data-where="menu"
+    >
+      <Icon name="whatsapp" /> Agenda por WhatsApp
+    </a>
+    <p class="menu-note">{negocio.telefono.visible}, solo con cita</p>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    color: var(--white);
+    transition:
+      background-color 0.5s var(--ease-out),
+      color 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
+  }
+  .site-header.is-scrolled {
+    background: var(--ocean-deep);
+    box-shadow: 0 10px 30px -20px rgba(0, 20, 50, 0.8);
+  }
+  .site-header.is-solid {
+    background: var(--ivory);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(11, 42, 74, 0.08);
+  }
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 44px;
+  }
+  .brand-mark {
+    position: relative;
+    width: 44px;
+    height: 44px;
+  }
+  .mark {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .mark-dark,
+  .is-solid .mark-light {
+    opacity: 0;
+  }
+  .is-solid .mark-dark {
+    opacity: 1;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .brand-sub {
+    font-size: 0.8125rem;
+    opacity: 0.92;
+  }
+  .nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.975rem;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.3s var(--ease-out);
+  }
+  .nav a:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .is-solid .nav a:hover {
+    background: var(--ivory-deep);
+  }
+  .header-cta {
+    min-height: 46px;
+    padding: 0.7rem 1.4rem;
+  }
+  .is-solid .header-cta {
+    background: var(--ocean);
+    color: var(--white);
+  }
+  .is-solid .header-cta:hover {
+    background: var(--ocean-deep);
+  }
+  .menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+  .menu-toggle :global(svg) {
+    width: 26px;
+    height: 26px;
+  }
+  .menu-toggle :global(.i-close),
+  [aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+  [aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+  .mobile-menu {
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ivory);
+    color: var(--ink);
+    padding: var(--space-m) var(--gutter) var(--space-l);
+    border-bottom: 1px solid var(--ivory-deep);
+  }
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0 0 var(--space-m);
+    padding: 0;
+  }
+  .mobile-menu li a {
+    display: block;
+    padding: 0.7rem 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--ocean-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ivory-deep);
+  }
+  .mobile-menu .btn {
+    width: 100%;
+  }
+  .menu-note {
+    margin-top: var(--space-s);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 980px) {
+    .nav,
+    .header-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .site-header.menu-open {
+      background: var(--ivory);
+      color: var(--ink);
+    }
+    .menu-open .mark-light {
+      opacity: 0;
+    }
+    .menu-open .mark-dark {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+  const hero = document.querySelector('[data-hero]');
+
+  const setSolid = (solid: boolean) => header.classList.toggle('is-solid', solid);
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (hero) {
+    const io = new IntersectionObserver(([entry]) => setSolid(entry.intersectionRatio < 0.12), {
+      threshold: [0, 0.12, 0.3],
+    });
+    io.observe(hero);
+  } else {
+    setSolid(true);
+  }
+
+  const close = () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    header.classList.remove('menu-open');
+  };
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    header.classList.toggle('menu-open', open);
+  });
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', close));
+  // Cierra el menú si el foco sale del header o si la pantalla crece a escritorio.
+  header.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (toggle.getAttribute('aria-expanded') === 'true' && next && !header.contains(next)) close();
+  });
+  matchMedia('(min-width: 981px)').addEventListener('change', (e) => {
+    if (e.matches) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+</script>

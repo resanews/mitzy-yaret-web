@@ -1,0 +1,237 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--step-3);
+  color: var(--ocean-deep);
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+em {
+  font-style: italic;
+}
+
+a {
+  color: var(--ocean);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--ocean-deep);
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.on-blue :focus-visible,
+.on-blue:focus-visible {
+  outline-color: var(--ivory);
+}
+
+html {
+  scrollbar-color: var(--sky-soft) var(--ivory);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ivory);
+  color: var(--ocean-deep);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Botones: una sola familia, píldora */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.95rem 1.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.btn-primary {
+  background: var(--ocean);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--ocean-deep);
+  color: var(--white);
+}
+.btn-ivory {
+  background: var(--ivory);
+  color: var(--ocean-deep);
+}
+.btn-ivory:hover {
+  background: var(--white);
+  color: var(--ocean-deep);
+}
+.btn-line {
+  background: transparent;
+  color: var(--ocean-deep);
+  border-color: var(--sky-soft);
+}
+.btn-line:hover {
+  border-color: var(--ocean-deep);
+  color: var(--ocean-deep);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Fotos en arco con tratamiento cálido */
+.arch {
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  background: var(--ivory-deep);
+}
+.arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.1) saturate(1.04) brightness(0.99);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 38ch;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Mientras arranca la entrada del hero; motion.ts quita la clase (y hay un seguro a los 2.5 s). */
+.motion-pending [data-hero-title],
+.motion-pending [data-hero-fade],
+.motion-pending .crown,
+.motion-pending [data-hero-photo] {
+  opacity: 0;
+}
+
+/* Contenido visible por defecto; el JS solo lo anima si hay movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

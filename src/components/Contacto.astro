@@ -1,0 +1,292 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import foto from '../assets/fotos/consultorio-sillones.jpg';
+import { negocio, servicios, WHATSAPP_NUMERO } from '../data/negocio';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const d = negocio.direccion;
+---
+
+<section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap layout">
+    <div class="info">
+      <h2 id="contacto-title">El consultorio</h2>
+      <div class="arch photo">
+        <Picture
+          src={foto}
+          formats={['avif', 'webp']}
+          widths={[360, 540, 720]}
+          sizes="(min-width: 981px) 320px, 80vw"
+          alt="El consultorio: dos sillones color marfil, una planta alta junto a la ventana y diplomas en la pared."
+        />
+      </div>
+      <ul class="data" role="list">
+        <li>
+          <Icon name="pin" />
+          <span>
+            {d.calle}, {d.colonia}, {d.ciudad}, {d.estado}
+            <!-- PENDIENTE: confirmar código postal (45184 o 45180) -->
+            <br />
+            <a href={d.mapa} target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </span>
+        </li>
+        <li>
+          <Icon name="phone" />
+          <span>
+            <a href={`tel:${negocio.telefono.tel}`} data-track="click_tel" data-where="contacto">{negocio.telefono.visible}</a>
+            <br />
+            Atención solo con cita, presencial o en línea.
+            <!-- PENDIENTE: días y horario de atención -->
+          </span>
+        </li>
+      </ul>
+      <iframe
+        class="map"
+        title="Mapa del consultorio de Mitzy Yaret en Zapopan"
+        src={d.mapaEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <form class="form" data-form novalidate aria-labelledby="form-title">
+      <h3 id="form-title">Pide tu cita</h3>
+      <p class="muted form-intro">
+        Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar. Nada se guarda en este sitio.
+      </p>
+
+      <div class="field">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required aria-describedby="e-nombre" />
+        <p class="error" id="e-nombre" hidden>Escribe tu nombre para que Mitzy sepa con quién habla.</p>
+      </div>
+
+      <div class="field">
+        <label for="f-servicio">Servicio</label>
+        <select id="f-servicio" name="servicio">
+          <option value="">Aún no lo sé</option>
+          {servicios.map((s) => <option value={s.nombre}>{s.nombre} (${s.precio})</option>)}
+        </select>
+      </div>
+
+      <fieldset class="field">
+        <legend>Modalidad</legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="modalidad" value="presencial" checked /> Presencial en Zapopan</label>
+          <label class="radio"><input type="radio" name="modalidad" value="en línea" /> En línea</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="f-horario">Horario que te acomoda <span class="optional">(opcional)</span></label>
+        <input id="f-horario" name="horario" type="text" placeholder="Por ejemplo: martes por la tarde" />
+      </div>
+
+      <div class="field consent">
+        <label class="check">
+          <input type="checkbox" name="acepto" required aria-describedby="e-acepto" />
+          <span>He leído el <a href={`${base}/aviso-de-privacidad`}>aviso de privacidad</a>.</span>
+        </label>
+        <p class="error" id="e-acepto" hidden>Necesitas aceptar el aviso de privacidad para continuar.</p>
+      </div>
+
+      <button class="btn btn-primary submit" type="submit" data-numero={WHATSAPP_NUMERO}>
+        <Icon name="whatsapp" /> Enviar por WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .info {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+  .photo {
+    width: min(100%, 320px);
+    aspect-ratio: 4 / 5;
+  }
+  .data {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .data li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 0.75rem;
+  }
+  .data :global(svg) {
+    width: 24px;
+    height: 24px;
+    color: var(--ocean);
+    margin-top: 0.15rem;
+  }
+  .data a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .map {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: var(--mist);
+  }
+  .form {
+    background: var(--white);
+    border: 1px solid var(--ivory-deep);
+    border-radius: var(--radius-card);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+    box-shadow: var(--shadow-soft);
+  }
+  .form h3 {
+    color: var(--ocean-deep);
+  }
+  .form-intro {
+    margin-top: -0.5rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  label,
+  legend {
+    font-weight: 700;
+    font-size: var(--step--1);
+    padding: 0;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  input[type='text'],
+  select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--ink-soft);
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    caret-color: var(--ocean);
+  }
+  input::placeholder {
+    color: var(--ink-soft);
+  }
+  input[type='text']:focus-visible,
+  select:focus-visible {
+    border-color: var(--ocean);
+    outline-offset: 1px;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  .radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .radio,
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-weight: 400;
+    font-size: var(--step-0);
+    cursor: pointer;
+  }
+  .check {
+    align-items: flex-start;
+    padding-top: 0.6rem;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ocean);
+    flex: none;
+    margin: 0.15rem 0 0;
+  }
+  .error {
+    color: var(--error);
+    font-size: var(--step--1);
+  }
+  .submit {
+    justify-self: start;
+  }
+
+  @media (min-width: 981px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+    .info {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-l);
+    }
+    .info h2,
+    .map {
+      grid-column: 1 / -1;
+    }
+    .photo {
+      grid-row: span 2;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nombre = String(data.get('nombre') || '').trim();
+    const acepto = data.get('acepto');
+    const nombreInput = form.querySelector<HTMLInputElement>('#f-nombre')!;
+    const aceptoInput = form.querySelector<HTMLInputElement>('[name="acepto"]')!;
+    const errNombre = form.querySelector<HTMLElement>('#e-nombre')!;
+    const errAcepto = form.querySelector<HTMLElement>('#e-acepto')!;
+
+    errNombre.hidden = !!nombre;
+    nombreInput.setAttribute('aria-invalid', String(!nombre));
+    errAcepto.hidden = !!acepto;
+    aceptoInput.setAttribute('aria-invalid', String(!acepto));
+    if (!nombre) return nombreInput.focus();
+    if (!acepto) return aceptoInput.focus();
+
+    const servicio = String(data.get('servicio') || '');
+    const modalidad = String(data.get('modalidad') || '');
+    const horario = String(data.get('horario') || '').trim();
+    const lineas = [
+      `Hola Mitzy, soy ${nombre}.`,
+      servicio ? `Me interesa agendar una sesión de ${servicio.toLowerCase()}.` : 'Me gustaría agendar una sesión.',
+      `Modalidad: ${modalidad}.`,
+      horario ? `Horario que me acomoda: ${horario}.` : '',
+    ].filter(Boolean);
+    const numero = form.querySelector<HTMLButtonElement>('.submit')!.dataset.numero;
+    const gtag = (window as any).gtag;
+    if (typeof gtag === 'function') gtag('event', 'form_submit', { servicio, modalidad });
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
+    // Si el navegador bloquea la ventana nueva, abre WhatsApp en esta misma pestaña.
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url;
+  });
+</script>

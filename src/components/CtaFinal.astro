@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import arbol from '../assets/brand/arbol-blanco.png';
+import { enlaceWhatsApp, negocio } from '../data/negocio';
+---
+
+<section class="cta-final on-blue" aria-labelledby="cta-title">
+  <Image src={arbol} alt="" class="tree" width={300} quality={60} />
+  <div class="wrap inner">
+    <h2 id="cta-title">No tienes que atravesar los momentos difíciles en soledad.</h2>
+    <p>Escríbeme cuando estés lista o listo. Te respondo para encontrar un horario.</p>
+    <a
+      class="btn btn-ivory"
+      href={enlaceWhatsApp(negocio.mensajeGeneral)}
+      target="_blank"
+      rel="noopener"
+      data-track="click_whatsapp"
+      data-where="cta-final"
+    >
+      <Icon name="whatsapp" /> Agenda por WhatsApp
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    color: var(--white);
+    /* Segunda y última superficie con el degradado de firma; el texto vive en la zona profunda. */
+    background: linear-gradient(115deg, var(--lagoon) -20%, var(--ocean) 35%, var(--ocean-deep) 85%);
+    padding-block: clamp(5rem, 10vw, 8.5rem);
+    text-align: center;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    inset: auto auto -55% -30%;
+    width: 70vmax;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(5, 194, 213, 0.45), rgba(5, 194, 213, 0));
+    z-index: -1;
+  }
+  .tree {
+    position: absolute;
+    width: min(420px, 70vw);
+    height: auto;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.08;
+    z-index: -1;
+  }
+  .inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-m);
+  }
+  h2 {
+    color: var(--white);
+    max-width: 18ch;
+  }
+  p {
+    max-width: 44ch;
+  }
+</style>
