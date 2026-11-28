@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.impeccable/config.local.json
+.taste-skill/
+*.log
+
+# Respaldo de skills (ya copiadas a .claude/skills)
+skills-claude/
+# Skill reinstalable con skills-lock.json (39 MB)
+.claude/skills/design-taste-frontend/
+.claude/settings.local.json
