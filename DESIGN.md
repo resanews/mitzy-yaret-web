@@ -15,6 +15,7 @@ colors:
   slide-blue: "#396FBE"
   blush: "#E9CFC8"
   white: "#FFFFFF"
+  error: "#B3261E"
 typography:
   display:
     fontFamily: "Cormorant Garamond, Georgia, serif"
@@ -33,6 +34,8 @@ rounded:
   pill: "999px"
   arch: "999px 999px 28px 28px"
   card: "28px"
+  leaf: "22px 6px 22px 6px"
+  field: "14px"
 components:
   button-primary:
     backgroundColor: "{colors.ocean}"
@@ -45,6 +48,26 @@ components:
     backgroundColor: "{colors.ivory}"
     textColor: "{colors.ocean-deep}"
     rounded: "{rounded.pill}"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.ocean-deep}"
+    rounded: "{rounded.pill}"
+    padding: "16px 30px"
+  chip-emotion:
+    backgroundColor: "{colors.ivory}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.leaf}"
+    padding: "9px 17px"
+    height: "44px"
+  chip-emotion-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ivory}"
+    rounded: "{rounded.leaf}"
+  input-field:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    height: "52px"
 ---
 
 # Design System: Mitzy Yaret
@@ -96,16 +119,34 @@ Las fuentes son el **logo** (degradado turquesa → azul océano sobre fondo mar
 
 ## Layout
 
-Por definir en new-work. Reglas fijas:
+Construido en la dirección **«Bajo la copa»** (elegida por el cliente; contrato en `.impeccable/surfaces/src-pages-index-astro.md`). La página se lee como el árbol del logo, de arriba abajo:
+
+1. **Copa (hero, `#inicio`)**: el degradado ocupa todo el primer pantallazo. Escritorio: H1 blanco en 4 líneas a la izquierda; a la derecha, la copa de 8 emociones en hojas sobre la silueta del árbol, un tronco fino y Mitzy en un arco chico, como ventana iluminada. Celular: H1, subtítulo, 6 emociones en dos filas, la instrucción y el botón marfil a lo ancho, todo dentro de 844 px. El hero termina en una curva marfil: el suelo.
+2. **Raíces (marfil)**: servicios en filas editoriales (no tarjetas iguales) con columna lateral fija → «Cómo funciona» sobre bruma con una raíz vertical → «Sobre mí» con dos arcos superpuestos → preguntas frecuentes sobre marfil profundo → consultorio y formulario → cierre en degradado → footer en tinta.
+- Ancho máximo 1240 px; *gutter* `clamp(1.25rem, …, 3rem)`; secciones con `clamp(5rem, …, 9rem)` de aire vertical. Un solo punto de quiebre: 980/981 px.
+- Escala tipográfica: H1 `clamp(2.25rem…3rem)` en celular y hasta 4.6rem en escritorio; H2 `clamp(2.125rem…3.5rem)`.
+
+Reglas fijas:
 - *Mobile-first*: la mayoría de las visitas llegan desde redes en el celular.
 - Que **no** sea la plantilla «hero centrado + 3 tarjetas iguales + testimonios + CTA». Usa composiciones asimétricas y editoriales, con la foto real como protagonista y un ritmo amplio de espacios.
 - En celular, el *above the fold* debe mostrar titular, subtítulo y CTA de WhatsApp (el análisis previo está en `docs/ESPECIFICACION_SITIO_WEB.md`, sección 4).
+
+## Components
+
+- **Botones**: una sola familia en píldora. Primario océano (texto blanco), marfil sobre azul (texto océano profundo), y de línea (borde cielo suave) para «Agendar este servicio». Todos llevan el icono de WhatsApp dibujado, no un emoji.
+- **Hoja de emoción** (firma del sitio): botón alternable (`aria-pressed`) con radio de hoja `22px 6px 22px 6px`, marfil con texto tinta. Al elegirla se vuelve tinta con texto marfil y muestra una hojita rubor; las demás bajan a 80 % de opacidad. Elegir una hoja reescribe la frase de acompañamiento (`aria-live`) y el botón de WhatsApp con su servicio. Volver a tocarla la deselecciona.
+- **Filas de servicio**: nombre en Cormorant, precio grande a la derecha, descripción, «60 minutos…» en tinta suave y botón de línea, separadas por filetes cielo suave. El aviso de constelaciones va en una caja bruma con borde completo.
+- **Nodos de proceso**: círculos marfil con iconos de trazo (semilla, brote, flor) y la etapa en itálica como pie del icono, nunca como etiqueta sobre el título.
+- **Campos**: 52 px de alto, borde tinta suave (5.3:1), radio 14 px; errores en `#B3261E` con texto que dice qué corregir.
+- **Aviso de crisis**: caja con borde cielo suave en el footer tinta. Siempre presente.
 
 ## Shapes
 
 - **Arco**: la forma de firma para las fotos de Mitzy y del consultorio (`border-radius: 999px 999px 28px 28px`), como una ventana o la silueta de la copa del árbol.
 - Botones en forma de píldora; tarjetas de 28 px de radio, usadas con moderación.
 - **Hojas** del logo como partícula y viñeta, y **raíces** como línea SVG que se dibuja con el scroll para conectar las secciones.
+- **Hoja** (`22px 6px 22px 6px`): forma de los chips de emoción y de las etiquetas de enfoques.
+- **Árbol en marca de agua**: recorte solo del árbol (`src/assets/brand/arbol-blanco.png`), nunca el logo con su anillo de letras, con máscara radial y 8–9 % de opacidad, como fondo CSS para no competir por el LCP.
 
 ## Motion
 
@@ -118,6 +159,11 @@ Por definir en new-work. Reglas fijas:
 - Microinteracciones discretas: el botón de WhatsApp «respira» (escala 1 → 1.03), con hover magnético solo en escritorio.
 - `prefers-reduced-motion`: se desactivan Lenis, el parallax y SplitText, y todo queda en fundidos de opacidad.
 
+Como quedó construido (`src/scripts/motion.ts`):
+- Entrada en una sola línea de tiempo: H1 por líneas con máscara (`autoSplit`, `revert()` al terminar), subtítulo y botón suben 18 px, las hojas se posan con giro y retraso aleatorios, el arco se abre con `clip-path` y las raíces del retrato se dibujan.
+- Seguros: el hero se oculta solo mientras arranca la entrada (clase `motion-pending`), con un tiempo límite de 3 s en el `<head>` y otro de 2.5 s en el script; si la pestaña carga oculta, la entrada salta a su final. `?estatico` desactiva todo para capturas.
+- Con movimiento reducido el contenido aparece tal cual, sin fundido.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -125,6 +171,12 @@ Por definir en new-work. Reglas fijas:
 - Usa el símbolo del árbol (`logo-mitzy-yaret-*-transparente.png`) como marca de agua sutil o elemento de transición.
 - Escribe como Mitzy habla: segunda persona, frases cortas, calma.
 - Deja respirar: secciones con mucho aire y una idea por pantalla.
+
+### Aprendido en la construcción
+- El degradado de la copa se gira (`165deg`, arrancando en laguna a −18 %) para que el texto blanco siempre quede sobre tonos de 5:1 o más; el turquesa claro vive solo en un resplandor detrás del retrato.
+- En el primer pantallazo, como máximo 8 emociones en escritorio y 6 en celular: más opciones son carga para alguien que llega con dolor.
+- Sin etiquetas sobre los títulos («eyebrows»): «Antes Ivy Salud» va junto al nombre en el header.
+- Una sola forma de nombrar la acción: «Agenda por WhatsApp» (y «Agenda tu sesión» en el header).
 
 ### Don't:
 - No uses fotos de stock, ilustraciones 3D genéricas, *blobs* flotantes ni glassmorphism.
