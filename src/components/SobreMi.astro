@@ -1,0 +1,154 @@
+---
+import { Picture } from 'astro:assets';
+import fotoManos from '../assets/fotos/sesion-acompanamiento-vertical.jpg';
+import fotoEscritorio from '../assets/fotos/mitzy-escritorio-horizontal.jpg';
+import { enfoques } from '../data/negocio';
+---
+
+<section class="section sobre" id="sobre-mi" aria-labelledby="sobre-title">
+  <div class="wrap layout">
+    <figure class="photos">
+      <div class="arch photo-main">
+        <Picture
+          src={fotoManos}
+          formats={['avif', 'webp']}
+          widths={[420, 640, 864]}
+          sizes="(min-width: 981px) 420px, 82vw"
+          alt="Durante una sesión, Mitzy apoya la mano en el hombro de una consultante mientras la escucha."
+        />
+      </div>
+      <div class="arch photo-small">
+        <Picture
+          src={fotoEscritorio}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 981px) 220px, 42vw"
+          alt="Mitzy en el escritorio de su consultorio, con sus diplomas en la pared."
+        />
+      </div>
+    </figure>
+
+    <div class="copy">
+      <h2 id="sobre-title">Soy Mitzy, y te acompaño a tu ritmo</h2>
+      <p class="lede">
+        Trabajo con personas que atraviesan un duelo, una separación, ansiedad o una etapa que no saben cómo nombrar. Mi
+        consultorio está en Zapopan, y también atiendo en línea.
+      </p>
+      <p>
+        No hay una forma correcta de sentir ni un tiempo para «superarlo». En sesión te escucho sin juicio, buscamos
+        juntos herramientas que te sirvan y respetamos tus tiempos.
+      </p>
+      <!-- PENDIENTE: nombre completo, formación, certificaciones y cédula de Mitzy. No inventar. -->
+
+      <div class="block">
+        <h3>Enfoques con los que trabajo</h3>
+        <ul class="tags" role="list">
+          {enfoques.map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Lo que puedes esperar</h3>
+        <dl class="values">
+          <div>
+            <dt>Empatía</dt>
+            <dd>Te escucho como persona, no como un caso.</dd>
+          </div>
+          <div>
+            <dt>Confidencialidad</dt>
+            <dd>Lo que se habla en sesión se queda en sesión.</dd>
+          </div>
+          <div>
+            <dt>Respeto a tus tiempos</dt>
+            <dd>Avanzamos cuando tú estés lista o listo.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .photos {
+    position: relative;
+    margin: 0;
+    width: min(100%, 460px);
+    margin-inline: auto;
+    padding-bottom: 3rem;
+  }
+  .photo-main {
+    aspect-ratio: 3 / 4;
+    width: 86%;
+  }
+  .photo-small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 3 / 4;
+    border: 6px solid var(--ivory);
+    box-shadow: var(--shadow-soft);
+  }
+  .photo-small :global(img) {
+    object-position: 58% 60%;
+  }
+  .copy {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+  .copy > p:not(.lede) {
+    max-width: 58ch;
+  }
+  .block {
+    margin-top: var(--space-s);
+  }
+  .block h3 {
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ocean-deep);
+    margin-bottom: var(--space-xs);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tags li {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--sky-soft);
+    border-radius: 22px 6px 22px 6px;
+    font-size: var(--step--1);
+    background: var(--white);
+  }
+  .values {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0;
+  }
+  .values dt {
+    font-weight: 700;
+  }
+  .values dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 981px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+    }
+    .values {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

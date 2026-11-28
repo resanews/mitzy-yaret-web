@@ -15,3 +15,7 @@ skills-claude/
 # Skill reinstalable con skills-lock.json (39 MB)
 .claude/skills/design-taste-frontend/
 .claude/settings.local.json
+
+# Material de trabajo de impeccable (capturas de revisión)
+.impeccable/review/
+.impeccable/mocks/

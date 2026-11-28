@@ -1,0 +1,135 @@
+---
+import Icon from './Icon.astro';
+import { negocio } from '../data/negocio';
+
+const preguntas = [
+  {
+    p: '¿Cómo es la primera sesión?',
+    r: 'Dura 60 minutos, en el consultorio o en línea. Me cuentas qué te trae, a tu manera y sin prisa, y al final vemos juntos si te conviene seguir con sesiones semanales o quincenales.',
+  },
+  {
+    p: '¿Qué diferencia hay entre tanatología y asesoría emocional?',
+    r: 'La tanatología acompaña las pérdidas: la muerte de alguien, una separación o un cambio profundo de vida. La asesoría emocional trabaja el estrés, la ansiedad, la tristeza y las crisis personales. Si no sabes cuál elegir, escríbeme y lo vemos.',
+  },
+  {
+    p: '¿Qué son las constelaciones familiares?',
+    r: 'Es una sesión individual en la que usamos figuras sobre el escritorio para mirar patrones que se repiten en tu familia y el lugar que ocupas en ella. Es un enfoque complementario: no sustituye la atención médica ni psicológica.',
+  },
+  {
+    p: '¿Atiendes en línea?',
+    r: 'Sí. Las sesiones en línea duran lo mismo y cuestan lo mismo que las presenciales. Solo necesitas un lugar tranquilo y buena conexión.',
+  },
+  {
+    p: '¿Cuánto cuesta y cómo se paga?',
+    r: 'La sesión individual cuesta $550 MXN y la de pareja $700 MXN. Las formas de pago te las comparto por WhatsApp al agendar.',
+    pendiente: 'Métodos de pago sin confirmar',
+  },
+  {
+    p: '¿Pides anticipo? ¿Qué pasa si necesito cancelar?',
+    r: 'Al agendar por WhatsApp te explico las condiciones para apartar y para cambiar o cancelar tu cita.',
+    pendiente: 'Anticipo y política de cancelación sin definir',
+  },
+  {
+    p: '¿Atiendes a menores de edad?',
+    r: 'No. Atiendo solo a personas de 18 años o más.',
+  },
+  {
+    p: '¿Lo que platico es confidencial?',
+    r: 'Sí. Lo que compartes en sesión se queda entre tú y yo.',
+  },
+  {
+    p: '¿Qué hago si estoy en crisis ahora mismo?',
+    r: `Este espacio no es un servicio de urgencias. Si tú o alguien cercano está en peligro, llama a la Línea de la Vida al ${negocio.lineaDeLaVida.numero}, disponible las 24 horas, o al 911.`,
+  },
+];
+---
+
+<section class="section faq" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap layout">
+    <div class="head">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <p class="faq-note">¿Te queda otra duda? Escríbeme por WhatsApp, también para eso está.</p>
+    </div>
+    <div class="items">
+      {
+        preguntas.map((q) => (
+          <details class="item">
+            <summary>
+              <span>{q.p}</span>
+              <Icon name="plus" class="sign" />
+            </summary>
+            <div class="answer">
+              <p>{q.r}</p>
+              {q.pendiente && <Fragment set:html={`<!-- PENDIENTE: ${q.pendiente} -->`} />}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--ivory-deep);
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .faq-note {
+    color: var(--ink);
+    max-width: 36ch;
+  }
+  .head {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+  .items {
+    border-top: 1px solid rgba(11, 42, 74, 0.18);
+  }
+  .item {
+    border-bottom: 1px solid rgba(11, 42, 74, 0.18);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: 64px;
+    padding-block: 1rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--ocean-deep);
+  }
+  .item :global(.sign) {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    color: var(--ocean);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .item[open] :global(.sign) {
+    transform: rotate(45deg);
+  }
+  .answer {
+    padding: 0 0 1.4rem;
+    max-width: 62ch;
+  }
+  @media (min-width: 981px) {
+    .layout {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+</style>

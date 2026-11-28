@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T23:30:00-06:00",
+  "title": "Design System: Mitzy Yaret",
+  "extensions": {
+    "colorMeta": {
+      "ocean-deep": { "role": "primary", "displayName": "Océano profundo", "tonalRamp": ["#00172e", "#002a55", "#003a76", "#004c97", "#2f6cae", "#6b97c8", "#a9c3e2", "#e3edf8"] },
+      "ocean": { "role": "primary", "displayName": "Océano", "tonalRamp": ["#001d2f", "#003352", "#004c79", "#0269a4", "#3a8bbd", "#73acd2", "#aecde5", "#e5f0f8"] },
+      "lagoon": { "role": "secondary", "displayName": "Laguna", "tonalRamp": ["#00253a", "#003f5f", "#016189", "#0185b6", "#3aa2cb", "#73bddb", "#aed8ea", "#e6f4f9"] },
+      "teal-light": { "role": "accent", "displayName": "Turquesa claro", "tonalRamp": ["#00363c", "#00585f", "#038591", "#05c2d5", "#43d2e0", "#7fe0ea", "#bbeef3", "#e9fafc"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "tonalRamp": ["#030c16", "#0b2a4a", "#24425f", "#3e5a76", "#5b6b7c", "#8c9aa8", "#c2cbd4", "#eef1f4"] },
+      "ivory": { "role": "neutral", "displayName": "Marfil", "tonalRamp": ["#3d3a33", "#6b665b", "#a39c8c", "#cfc7b6", "#e9e3d8", "#f4f1ea", "#f9f7f3", "#fdfcfa"] },
+      "mist": { "role": "neutral", "displayName": "Bruma" },
+      "sky-soft": { "role": "secondary", "displayName": "Cielo suave" },
+      "blush": { "role": "accent", "displayName": "Rubor", "purpose": "Una o dos pinceladas por página: la hoja junto a «¿Qué te trae hoy?» y la hoja de la emoción elegida." },
+      "error": { "role": "status", "displayName": "Error de formulario", "purpose": "Solo estados de error; no es color de marca." }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Cormorant Garamond", "purpose": "H1–H3, pregunta de la copa, precios, nombres de servicio. Itálica en una sola palabra del H1 («sanar») y en las etapas del proceso." },
+      "eyebrow": { "displayName": "Cormorant Garamond versalitas", "purpose": "Reservado; el sitio no usa etiquetas sobre títulos." },
+      "body": { "displayName": "Nunito Sans", "purpose": "Cuerpo 17–18 px, botones (700), etiquetas de formulario." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 18px 40px -22px rgba(11, 42, 74, 0.45)", "purpose": "Formulario de cita y arco pequeño de «Sobre mí»." },
+      { "name": "cta-on-blue", "value": "0 18px 36px -20px rgba(0, 20, 50, 0.7)", "purpose": "Botón marfil sobre la copa." },
+      { "name": "portrait", "value": "0 30px 60px -30px rgba(0, 20, 50, 0.65)", "purpose": "Arco del retrato en el hero." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Transiciones de estado (hover, hojas, header)." },
+      { "name": "entrance", "value": "expo.out 1.1–1.6 s", "purpose": "Entrada del hero: líneas del H1, arco con clip-path." },
+      { "name": "settle", "value": "power2.out 1.4 s, stagger aleatorio 0.06 s", "purpose": "Las hojas de emoción se posan." },
+      { "name": "breathe", "value": "scale 1 → 1.03, 5 s ease-in-out infinito", "purpose": "Botón flotante de WhatsApp, solo sin movimiento reducido." },
+      { "name": "root-scrub", "value": "DrawSVG 0 → 100 %, scrub 0.8", "purpose": "Raíz de «Cómo funciona»." }
+    ],
+    "breakpoints": [
+      { "name": "desktop", "value": "981px" }
+    ],
+    "gradients": [
+      { "name": "signature", "value": "linear-gradient(115deg, #05C2D5 0%, #0185B6 45%, #004C97 100%)", "purpose": "El del logo; referencia." },
+      { "name": "canopy", "value": "linear-gradient(165deg, #0185B6 -18%, #0269A4 30%, #004C97 78%)", "purpose": "Campo del hero: el texto blanco queda siempre a 5:1 o más." },
+      { "name": "closing", "value": "linear-gradient(115deg, #0185B6 -20%, #0269A4 35%, #004C97 85%)", "purpose": "Cierre «No tienes que atravesar…»." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal sobre marfil o bruma: abre WhatsApp.",
+      "html": "<button class=\"ds-btn-primary\">Agenda por WhatsApp</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; min-height:52px; padding:15px 30px; border:0; border-radius:999px; background:#0269A4; color:#fff; font:700 16px/1.2 'Nunito Sans', system-ui, sans-serif; cursor:pointer; transition:background-color .35s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background:#004C97; } .ds-btn-primary:focus-visible { outline:2px solid #0269A4; outline-offset:3px; }"
+    },
+    {
+      "name": "Botón marfil sobre azul",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción principal dentro de la copa y del cierre.",
+      "html": "<div style=\"background:#004C97;padding:24px\"><button class=\"ds-btn-ivory\">Agenda por WhatsApp</button></div>",
+      "css": ".ds-btn-ivory { min-height:52px; padding:15px 30px; border:0; border-radius:999px; background:#F4F1EA; color:#004C97; font:700 16px/1.2 'Nunito Sans', system-ui, sans-serif; box-shadow:0 18px 36px -20px rgba(0,20,50,.7); cursor:pointer; } .ds-btn-ivory:hover { background:#fff; } .ds-btn-ivory:focus-visible { outline:2px solid #F4F1EA; outline-offset:3px; }"
+    },
+    {
+      "name": "Botón de línea",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "«Agendar este servicio» en cada fila de servicio.",
+      "html": "<button class=\"ds-btn-line\">Agendar este servicio</button>",
+      "css": ".ds-btn-line { min-height:52px; padding:15px 30px; border:1px solid #A9CBEC; border-radius:999px; background:transparent; color:#004C97; font:700 16px/1.2 'Nunito Sans', system-ui, sans-serif; cursor:pointer; } .ds-btn-line:hover { border-color:#004C97; } .ds-btn-line:focus-visible { outline:2px solid #0269A4; outline-offset:3px; }"
+    },
+    {
+      "name": "Hoja de emoción",
+      "kind": "chip",
+      "refersTo": "chip-emotion",
+      "description": "Firma del sitio: elegir cómo te sientes reescribe la frase y el botón de WhatsApp.",
+      "html": "<div style=\"background:#0269A4;padding:24px;display:flex;gap:9px;flex-wrap:wrap\"><button class=\"ds-leaf\" aria-pressed=\"false\">Un duelo</button><button class=\"ds-leaf\" aria-pressed=\"true\">Ansiedad</button><button class=\"ds-leaf\" aria-pressed=\"false\">Mi familia</button></div>",
+      "css": ".ds-leaf { min-height:44px; padding:9px 17px; border:1px solid transparent; border-radius:22px 6px 22px 6px; background:#F4F1EA; color:#0B2A4A; font:600 16px/1.2 'Nunito Sans', system-ui, sans-serif; cursor:pointer; transition:background-color .45s cubic-bezier(0.16,1,0.3,1), transform .45s cubic-bezier(0.16,1,0.3,1); } .ds-leaf:hover { background:#fff; transform:translateY(-2px); } .ds-leaf[aria-pressed='true'] { background:#0B2A4A; color:#F4F1EA; border-color:rgba(255,255,255,.5); } .ds-leaf:focus-visible { outline:2px solid #F4F1EA; outline-offset:3px; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Formulario de cita.",
+      "html": "<label class=\"ds-label\">Tu nombre<input class=\"ds-input\" type=\"text\"></label>",
+      "css": ".ds-label { display:grid; gap:6px; font:700 15px/1.3 'Nunito Sans', system-ui, sans-serif; color:#0B2A4A; } .ds-input { min-height:52px; padding:12px 16px; border:1px solid #5B6B7C; border-radius:14px; background:#fff; color:#0B2A4A; font:400 17px/1.4 'Nunito Sans', system-ui, sans-serif; caret-color:#0269A4; } .ds-input:focus-visible { outline:2px solid #0269A4; outline-offset:1px; border-color:#0269A4; }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "Header fijo: transparente sobre la copa, océano profundo al bajar y marfil fuera del hero.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Servicios</a><a href=\"#\">Cómo funciona</a><a href=\"#\">Sobre mí</a><a class=\"ds-nav-cta\" href=\"#\">Agenda tu sesión</a></nav>",
+      "css": ".ds-nav { display:flex; align-items:center; gap:4px; padding:14px 20px; background:#F4F1EA; font:600 15.6px/1 'Nunito Sans', system-ui, sans-serif; } .ds-nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 13px; border-radius:999px; color:#0B2A4A; text-decoration:none; } .ds-nav a:hover { background:#E9E3D8; } .ds-nav .ds-nav-cta { margin-left:auto; background:#0269A4; color:#fff; font-weight:700; padding:0 22px; } .ds-nav .ds-nav-cta:hover { background:#004C97; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Raíces y copa",
+    "overview": "El sitio se lee como el árbol del logo: arriba, la copa en el degradado del logo, donde la persona nombra lo que siente; abajo, las raíces en marfil, donde se explica el trabajo, el precio y cómo agendar. Un consultorio real y una persona real pesan más que cualquier ilustración.",
+    "keyCharacteristics": [
+      "Degradado de firma solo en dos superficies: la copa y el cierre.",
+      "Hojas de emoción como interacción de firma.",
+      "Fotos reales en arco, con tratamiento cálido.",
+      "Cormorant Garamond grande y Nunito Sans legible.",
+      "Movimiento lento y orgánico, nunca espectáculo."
+    ],
+    "rules": [
+      { "name": "Regla del texto blanco", "body": "El texto blanco solo va sobre océano o más oscuro (≥ 5:1). El turquesa claro nunca lleva texto blanco.", "section": "colors" },
+      { "name": "Regla de las hojas", "body": "Como máximo 8 emociones en escritorio y 6 en celular en el primer pantallazo.", "section": "components" },
+      { "name": "Sin etiquetas sobre títulos", "body": "Los títulos hablan solos; las etapas del proceso son pie de icono.", "section": "typography" }
+    ],
+    "dos": [
+      "Usa las fotos reales recortadas en arco.",
+      "Escribe en segunda persona, con frases cortas y calma.",
+      "Marca con PENDIENTE lo que no está confirmado."
+    ],
+    "donts": [
+      "No inventes testimonios, credenciales, cifras ni servicios.",
+      "No uses «psicóloga», «psicología» ni «psicoterapia» para describir el servicio.",
+      "No pongas el logo con su anillo de letras como marca de agua.",
+      "No hagas animaciones rápidas ni efectos tech."
+    ]
+  }
+}

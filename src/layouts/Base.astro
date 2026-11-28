@@ -1,0 +1,121 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/nunito-sans/latin-400.css';
+import '@fontsource/nunito-sans/latin-600.css';
+import '@fontsource/nunito-sans/latin-700.css';
+import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import nunito400 from '@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import { negocio, servicios } from '../data/negocio';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: boolean;
+}
+const { title, description, jsonLd = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`${base}/og-image.jpg`, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA_ID;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: negocio.nombreComercial,
+  alternateName: 'Ivy Salud',
+  description: negocio.frase,
+  url: canonical.href,
+  image: ogImage.href,
+  telephone: negocio.telefono.tel,
+  priceRange: '$550–$700 MXN',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: negocio.direccion.calle,
+    addressLocality: negocio.direccion.ciudad,
+    addressRegion: negocio.direccion.estado,
+    addressCountry: negocio.direccion.pais,
+  },
+  areaServed: ['Zapopan', 'Guadalajara'],
+  sameAs: negocio.redes.map((r) => r.url),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: servicios.map((s) => ({
+      '@type': 'Offer',
+      price: s.precio,
+      priceCurrency: 'MXN',
+      itemOffered: { '@type': 'Service', name: s.nombre, description: s.descripcion },
+    })),
+  },
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#004C97" />
+    <script is:inline>
+      // Oculta el hero hasta que arranque la entrada. Si el JS no llega, se muestra solo a los 3 s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('estatico')) {
+        document.documentElement.classList.add('motion-pending');
+        setTimeout(function () {
+          document.documentElement.classList.remove('motion-pending');
+        }, 3000);
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32.png`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="preload" href={cormorant500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunito400} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {
+      gaId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      // Medición: cualquier elemento con data-track envía un evento a GA4 si está configurado.
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const gtag = (window as any).gtag;
+        if (typeof gtag === 'function') {
+          gtag('event', el.dataset.track, { ubicacion: el.dataset.where || '', servicio: el.dataset.servicio || '' });
+        }
+      });
+    </script>
+  </body>
+</html>

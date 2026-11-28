@@ -1,0 +1,110 @@
+---
+import { negocio } from '../data/negocio';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const anio = new Date().getFullYear();
+---
+
+<footer class="footer on-blue">
+  <div class="wrap">
+    <div class="crisis" role="note">
+      <p>
+        Este servicio no sustituye la atención de urgencias. Si tú o alguien cercano está en crisis, llama a la Línea de
+        la Vida: <a href={`tel:${negocio.lineaDeLaVida.tel}`} data-track="click_tel" data-where="footer-crisis"
+          >{negocio.lineaDeLaVida.numero}</a
+        > (24 h).
+      </p>
+      <!-- PENDIENTE: verificar que el número de la Línea de la Vida siga vigente antes de publicar -->
+    </div>
+
+    <div class="cols">
+      <div>
+        <p class="name">Mitzy Yaret</p>
+        <p>Tanatología y Asesoría Emocional. {negocio.antes}.</p>
+        <p>{negocio.direccion.calle}, {negocio.direccion.colonia}, {negocio.direccion.ciudad}, {negocio.direccion.estado}</p>
+      </div>
+      <nav aria-label="Redes sociales">
+        <ul role="list">
+          {
+            negocio.redes.map((r) => (
+              <li>
+                <a href={r.url} target="_blank" rel="noopener">
+                  {r.nombre} <span class="handle">{r.usuario}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <ul role="list">
+          <li><a href={`${base}/aviso-de-privacidad`}>Aviso de privacidad</a></li>
+          <!-- PENDIENTE: página de política de citas (anticipo y cancelación) -->
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">© {anio} Mitzy Yaret. Atención a personas de 18 años o más.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: var(--ivory);
+    padding-block: var(--space-xl) var(--space-l);
+    font-size: var(--step--1);
+  }
+  .footer a {
+    color: var(--ivory);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer a:hover {
+    color: var(--white);
+  }
+  .crisis {
+    border: 1px solid rgba(169, 203, 236, 0.45);
+    border-radius: 18px;
+    padding: 1.1rem 1.3rem;
+    font-size: var(--step-0);
+    max-width: 72ch;
+  }
+  .crisis a {
+    font-weight: 700;
+    min-height: 0;
+    display: inline;
+  }
+  .cols {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-xl);
+  }
+  .cols p + p {
+    margin-top: 0.35rem;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .handle {
+    color: var(--sky-soft);
+  }
+  .legal {
+    margin-top: var(--space-l);
+    padding-top: var(--space-m);
+    border-top: 1px solid rgba(169, 203, 236, 0.25);
+    color: var(--sky-soft);
+  }
+  @media (min-width: 981px) {
+    .cols {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+</style>

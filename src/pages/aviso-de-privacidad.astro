@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { negocio } from '../data/negocio';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const d = negocio.direccion;
+---
+
+<Base
+  title="Aviso de privacidad | Mitzy Yaret"
+  description="Aviso de privacidad de Mitzy Yaret Tanatología y Asesoría Emocional, Zapopan, Jalisco."
+>
+  <Header />
+  <main id="contenido" class="legal-page">
+    <article class="wrap prose">
+      <h1>Aviso de privacidad</h1>
+      <p class="muted">Versión simplificada. Última actualización: noviembre de 2026.</p>
+      <!-- PENDIENTE: revisión legal del aviso completo conforme a la LFPDPPP, nombre completo de la responsable y correo de contacto. -->
+
+      <h2>Quién es responsable de tus datos</h2>
+      <p>
+        Mitzy Yaret, con consultorio en {d.calle}, {d.colonia}, {d.ciudad}, {d.estado}, es responsable del uso y protección de
+        tus datos personales.
+      </p>
+
+      <h2>Qué datos se recaban</h2>
+      <p>
+        Cuando llenas el formulario de cita, el sitio arma un mensaje de WhatsApp con tu nombre, el servicio que te
+        interesa, la modalidad y el horario que te acomoda. Este sitio no guarda esa información: se envía solo si tú
+        mandas el mensaje desde tu WhatsApp. Durante la atención, Mitzy puede conocer información sobre tu estado emocional,
+        que se trata como dato sensible y con estricta confidencialidad.
+      </p>
+
+      <h2>Para qué se usan</h2>
+      <p>
+        Para agendar y confirmar tu cita, dar seguimiento a tus sesiones y comunicarse contigo. No se venden ni se comparten
+        con terceros con fines comerciales.
+      </p>
+
+      <h2>Medición del sitio</h2>
+      <p>
+        El sitio puede usar Google Analytics para contar visitas y clics de forma agregada. Puedes bloquearlo desde la
+        configuración de tu navegador.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes pedir acceder, corregir, cancelar u oponerte al uso de tus datos (derechos ARCO) escribiendo por WhatsApp al
+        <a href={`tel:${negocio.telefono.tel}`}>{negocio.telefono.visible}</a>.
+      </p>
+
+      <p><a href={`${base}/`}>Volver al inicio</a></p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal-page {
+    padding-top: calc(var(--header-h) + var(--space-xl));
+    padding-bottom: var(--space-section);
+  }
+  .prose {
+    max-width: 68ch;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .prose h1 {
+    font-size: var(--step-3);
+    color: var(--ocean-deep);
+  }
+  .prose h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-m);
+  }
+</style>
