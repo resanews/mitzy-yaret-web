@@ -1,7 +1,7 @@
 // Fuente única de los datos del negocio. Se llena SOLO con PRODUCT.md.
 // Todo lo marcado con `pendiente: true` está sin confirmar: no lo completes por tu cuenta.
 
-export const WHATSAPP_NUMERO = '523329051985';
+export const WHATSAPP_NUMERO = '523319152755';
 
 export function enlaceWhatsApp(mensaje: string): string {
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
@@ -16,7 +16,7 @@ export const negocio = {
   nombreComercial: 'Mitzy Yaret Tanatología y Asesoría Emocional',
   antes: 'Antes Ivy Salud',
   frase: 'Un espacio seguro para sanar, comprender tus emociones y transitar tus duelos.',
-  telefono: { visible: '33 2905 1985', tel: '+523329051985' },
+  telefono: { visible: '33 1915 2755', tel: '+523319152755' },
   mensajeGeneral: 'Hola Mitzy, me gustaría agendar una sesión',
   direccion: {
     calle: 'Alberto Román 871',
@@ -42,7 +42,7 @@ export const negocio = {
     anticipoCancelacion: { pendiente: true },
     correo: { pendiente: true },
     dominio: { pendiente: true },
-    precioPareja: { pendiente: true, nota: 'El equipo mencionó $350; WhatsApp dice $700' },
+    // Precio de pareja confirmado en el flyer actual de servicios (29/11/2026): $700.
   },
   lineaDeLaVida: { numero: '800 911 2000', tel: '8009112000', pendiente: true, nota: 'Verificar vigencia antes de publicar' },
 } as const;
@@ -86,7 +86,6 @@ export const servicios: Servicio[] = [
     corto: 'Conflictos de pareja',
     descripcion: 'Una sesión para los dos: un lugar neutral para hablar de lo que está pasando entre ustedes y escucharse con calma.',
     precio: 700,
-    pendiente: true,
   },
 ];
 

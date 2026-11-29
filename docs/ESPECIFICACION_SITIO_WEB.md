@@ -12,7 +12,7 @@
 | Nombre comercial | **Mitzy Yaret Tanatología y Asesoría Emocional** (antes *Ivy Salud*) |
 | Responsable | Mitzy Yaret [PENDIENTE: nombre completo, formación, cédula o certificaciones] |
 | Dirección | Alberto Román 871, Col. La Aurora, Zapopan, Jalisco (CP 45184 según la ficha de WhatsApp; Facebook dice 45180) [PENDIENTE: confirmar CP] |
-| WhatsApp / teléfono | 33 2905 1985 · enlace directo: https://w.app/yz7rlk |
+| WhatsApp / teléfono | 33 1915 2755 · enlace directo: https://wa.me/523319152755 (cambiado el 29/11/2026: es el número de los flyers de servicios actuales) |
 | Correo | [PENDIENTE] WhatsApp muestra info@ivysalud.com, pero el dominio ivysalud.com no carga (26/11/2026). Facebook muestra mitzyibarra94@gmail.com. Recomendación: correo con dominio nuevo. |
 | Horario | Solo con cita [PENDIENTE: días y horas] |
 | Modalidad | Presencial (consultorio) y en línea |
@@ -150,7 +150,7 @@ Es la sección más importante, porque decide si el visitante se queda. En los ~
 
 - **Stack:** Astro (estático) + CSS propio + GSAP + Lenis. Sitio *one-page* responsivo y *mobile-first*.
 - **Hosting gratuito:** GitHub Pages con GitHub Actions (repositorio nuevo en GitHub). Dominio propio sugerido: `mitzyyaret.com` o `mitzyyaret.com.mx` [PENDIENTE: comprar y verificar disponibilidad].
-- **Formulario:** Netlify Forms o Formspree (gratis), o que el botón arme un mensaje de WhatsApp con los datos (`https://wa.me/523329051985?text=...`).
+- **Formulario:** Netlify Forms o Formspree (gratis), o que el botón arme un mensaje de WhatsApp con los datos (`https://wa.me/523319152755?text=...`).
 - **Agenda opcional:** Google Calendar *appointment schedules* o Calendly gratuito.
 - **SEO local:**
   - `<title>`: "Tanatología y Asesoría Emocional en Zapopan | Mitzy Yaret"
