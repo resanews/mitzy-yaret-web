@@ -63,7 +63,7 @@ public/                     ← favicon y og-image generados a partir del logo
 
 Reglas de contenido:
 - Toma servicios, precios, dirección y teléfono **solo** de `src/data/negocio.ts`, que se llena con PRODUCT.md.
-- Cada botón de WhatsApp lleva un mensaje precargado por servicio: `https://wa.me/523329051985?text=Hola%20Mitzy%2C%20me%20interesa%20agendar%20una%20sesi%C3%B3n%20de%20<servicio>`.
+- Cada botón de WhatsApp lleva un mensaje precargado por servicio: `https://wa.me/523319152755?text=Hola%20Mitzy%2C%20me%20interesa%20agendar%20una%20sesi%C3%B3n%20de%20<servicio>`.
 - Marca con `<!-- PENDIENTE: ... -->` y en `negocio.ts` (`pendiente: true`) los datos sin confirmar. No los inventes.
 - Testimonios: no inventes ninguno. Deja el componente listo y oculto, o un bloque «Pronto compartiremos experiencias reales».
 - Incluye el aviso de crisis en el footer: «Este servicio no sustituye la atención de urgencias. Si tú o alguien cercano está en crisis, llama a la Línea de la Vida: 800 911 2000 (24 h).»

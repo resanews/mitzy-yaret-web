@@ -26,7 +26,7 @@ Acompañamiento personal, cálido y sin juicios, con una sola profesional: Mitzy
 
 ## Operating Context
 
-- Agenda solo con cita, por WhatsApp (33 2905 1985, `https://wa.me/523329051985`).
+- Agenda solo con cita, por WhatsApp (33 1915 2755, `https://wa.me/523319152755`).
 - Sesiones de 60 minutos, semanales o quincenales, presenciales o en línea.
 - Consultorio: Alberto Román 871, Col. La Aurora, Zapopan, Jalisco.
 - Sitio que forma parte del trabajo final de Marketing Digital (CUCEA, Universidad de Guadalajara) y que también se usará de verdad.

@@ -1,8 +1,27 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-import foto from '../assets/fotos/sesion-conversacion.jpg';
-import { servicios, enlaceWhatsApp, mensajeServicio } from '../data/negocio';
+import flyerTanatologia from '../assets/flyers/tanatologia.jpg';
+import flyerAsesoria from '../assets/flyers/asesoria.jpg';
+import flyerConstelaciones from '../assets/flyers/constelaciones.jpg';
+import flyerPareja from '../assets/flyers/pareja.jpg';
+import { servicios, enlaceWhatsApp, mensajeServicio, negocio } from '../data/negocio';
+
+// Flyers oficiales de cada servicio (versión del 29/11/2026 con logo y teléfono actuales).
+const flyers: Record<string, ImageMetadata> = {
+  tanatologia: flyerTanatologia,
+  asesoria: flyerAsesoria,
+  constelaciones: flyerConstelaciones,
+  pareja: flyerPareja,
+};
+const grandes: Record<string, string> = Object.fromEntries(
+  await Promise.all(
+    Object.entries(flyers).map(async ([id, img]) => [id, (await getImage({ src: img, format: 'webp', width: 1080 })).src]),
+  ),
+);
+const altFlyer = (nombre: string, precio: number, individual: boolean) =>
+  `Tarjeta de ${nombre}: presencial u online${individual ? ', individual' : ''}, sesiones de 60 minutos, costo $${precio}. Agenda al ${negocio.telefono.visible}.`;
 ---
 
 <section class="section servicios" id="servicios" aria-labelledby="servicios-title">
@@ -13,27 +32,34 @@ import { servicios, enlaceWhatsApp, mensajeServicio } from '../data/negocio';
         Todas las sesiones duran 60 minutos y pueden ser semanales o quincenales, en el consultorio o en línea. El precio
         es por sesión, sin paquetes obligatorios.
       </p>
-      <div class="arch intro-photo">
-        <Picture
-          src={foto}
-          formats={['avif', 'webp']}
-          widths={[360, 540, 720]}
-          sizes="(min-width: 981px) 340px, 80vw"
-          alt="Mitzy conversa con una consultante en los sillones color marfil del consultorio."
-        />
-      </div>
     </div>
 
     <ol class="list" role="list">
       {
         servicios.map((s) => (
           <li class="item" id={`servicio-${s.id}`}>
+            {flyers[s.id] && (
+              <a
+                class="flyer"
+                href={grandes[s.id]}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Ver en grande la tarjeta de ${s.nombre.toLowerCase()}`}
+              >
+                <Picture
+                  src={flyers[s.id]}
+                  formats={['avif', 'webp']}
+                  widths={[240, 360, 480]}
+                  sizes="(min-width: 981px) 176px, 104px"
+                  alt={altFlyer(s.nombre, s.precio, s.id !== 'pareja')}
+                />
+              </a>
+            )}
             <div class="item-head">
               <h3>{s.nombre}</h3>
               <p class="price">
                 <span class="amount">${s.precio}</span>
                 <span class="unit">MXN por sesión</span>
-                {s.pendiente && <Fragment set:html="<!-- PENDIENTE: confirmar precio de pareja ($700 en WhatsApp, el equipo mencionó $350) -->" />}
               </p>
             </div>
             <p class="desc">{s.descripcion}</p>
@@ -75,11 +101,6 @@ import { servicios, enlaceWhatsApp, mensajeServicio } from '../data/negocio';
     font-size: var(--step-0);
     color: var(--ink);
   }
-  .intro-photo {
-    width: min(100%, 340px);
-    aspect-ratio: 4 / 5;
-    margin-top: var(--space-s);
-  }
   .list {
     list-style: none;
     margin: 0;
@@ -88,9 +109,39 @@ import { servicios, enlaceWhatsApp, mensajeServicio } from '../data/negocio';
   }
   .item {
     display: grid;
-    gap: var(--space-xs);
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: var(--space-m);
+    row-gap: var(--space-xs);
+    align-items: start;
     padding-block: clamp(1.75rem, 3vw, 2.5rem);
     border-bottom: 1px solid var(--sky-soft);
+  }
+  /* Celular: el flyer va junto al título y el resto del texto ocupa todo el ancho debajo. */
+  .item > :not(.flyer) {
+    grid-column: 1 / -1;
+  }
+  .item > .item-head {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .flyer {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .flyer :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .flyer:hover {
+    transform: translateY(-3px);
   }
   .item-head {
     display: flex;
@@ -146,6 +197,20 @@ import { servicios, enlaceWhatsApp, mensajeServicio } from '../data/negocio';
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       gap: clamp(3rem, 7vw, 7rem);
       align-items: start;
+    }
+    .item {
+      grid-template-columns: 176px minmax(0, 1fr);
+      column-gap: var(--space-l);
+    }
+    /* Escritorio: el flyer ocupa su columna y todo el texto va a la derecha. */
+    .item > :not(.flyer) {
+      grid-column: 2;
+    }
+    .item > .item-head {
+      align-self: start;
+    }
+    .flyer {
+      grid-row: 1 / span 5;
     }
     .intro {
       position: sticky;
